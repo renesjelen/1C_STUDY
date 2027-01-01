@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/pipeline.css?v=26" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-title">
+        <strong>Train Portal</strong>
+        <span class="sep">·</span>
+        <span class="muted">Swift-1.5 QLoRA · :1790</span>
+        <span class="sep">·</span>
+        <span id="current" class="current">—</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="conn" class="conn off">SSE</span>
+        <span id="runMeta" class="muted mono"></span>
+        <button type="button" id="btnStop" class="btn danger">Стоп</button>
+        <a class="btn" href="/map" target="_blank" rel="noopener" title="Optional local MAP_PR_AI export">Карта портала</a>
+        <a class="btn" href="http://127.0.0.1:1788" target="_blank" rel="noopener">Студия</a>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="col stages-col">
+        <div class="col-h">Стадии</div>
+        <ol id="stages" class="stages"></ol>
+      </aside>
+
+      <section class="col metrics-col" id="livePanel" aria-live="polite">
+        <div class="col-h">Метрики <span class="muted">live</span></div>
+        <div class="metrics">
+          <div class="m focus"><span class="k">Сейчас</span><span class="v" id="liveFocus">—</span></div>
+          <div class="m"><span class="k">Фаза</span><span class="v" id="livePhase">—</span><span class="s" id="livePhaseDetail"></span></div>
+          <div class="m"><span class="k" id="liveStepLabel">Шаг</span><span class="v" id="liveStep">—</span><span class="s" id="liveLoss"></span></div>
+          <div class="m"><span class="k">Прогресс</span><span class="v" id="livePct">—</span>
+            <div class="meter" aria-hidden="true"><i id="livePctBar" class="meter-fill"></i></div><span class="s" id="liveRun"></span></div>
+          <div class="m"><span class="k">GPU VRAM</span><span class="v" id="liveVram">—</span>
+            <div class="meter" aria-hidden="true"><i id="liveVramBar" class="meter-fill"></i></div><span class="s" id="liveGpuExtra"></span></div>
+          <div class="m"><span class="k">CPU</span><span class="v" id="liveCpu">—</span>
+            <div class="meter" aria-hidden="true"><i id="liveCpuBar" class="meter-fill"></i></div><span class="s" id="liveCpuExtra"></span></div>
+          <div class="m"><span class="k">RAM</span><span class="v" id="liveRam">—</span>
+            <div class="meter" aria-hidden="true"><i id="liveRamBar" class="meter-fill"></i></div><span class="s" id="liveRamExtra"></span></div>
+          <div class="m"><span class="k">Диск D:</span><span class="v" id="liveDisk">—</span>
+            <div class="meter" aria-hidden="true"><i id="liveDiskBar" class="meter-fill"></i></div><span class="s" id="liveDiskExtra"></span></div>
+          <div class="m"><span class="k">Темп.</span><span class="v" id="liveTemps">—</span><span class="s" id="liveTempsExtra"></span></div>
+        </div>
+        <div class="throughput">
+          <div class="col-h sub">Скорости / шины</div>
+          <div class="speed-chips" id="speedChips"></div>
+        </div>
+        <div class="stack-panel">
+          <div class="col-h sub">Стек .venv <span id="stackMeta" class="stack-meta"></span></div>
+          <p id="stackNote" class="stack-note" hidden></p>
+          <dl id="stackList" class="stack-list"></dl>
+        </div>
+        <p class="note warn" id="liveHb" hidden></p>
+        <p class="note err" id="liveError" hidden></p>
+      </section>
+
+      <section class="col log-col">
+        <div class="col-h">Журнал <span class="muted">фаза / progress / важное</span></div>
+        <pre id="log" class="log"></pre>
+      </section>
+    </div>
+  </div>
+  <script src="/static/pipeline.js?v=26"></script>
+</body>
+</html>

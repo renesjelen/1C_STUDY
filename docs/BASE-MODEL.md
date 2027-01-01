@@ -1,0 +1,4 @@
+# Base model / Базовая модель
+The reference experiment used a Swift-Qwen 27B model. This project does not redistribute that model, tokenizer, adapters or derivative weights. Obtain a local HF-format model that you are authorized to use, retain its specific model license and revision, and place it under `models/base-model`. Prefer trusted safetensors. No remote model code is trusted by default; unsupported architectures should fail rather than execute downloaded code. Model licensing is separate from project MIT; verify redistribution conditions before sharing any output model.
+
+**Русский:** веса не входят в репозиторий. Убедитесь в лицензии именно выбранной версии модели и допустимости её дообучения/распространения результата. GGUF нельзя использовать вместо полного HF-каталога для QLoRA-обучения по этому сценарию.

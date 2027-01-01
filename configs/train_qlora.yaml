@@ -1,0 +1,72 @@
+model:
+  name: models/base-model
+  tokenizer_source: models/base-model
+  expected_local_dir: models/base-model
+  max_seq_length: 2048
+  load_in_4bit: true
+  full_finetuning: false
+  offload_embedding: true
+lora:
+  r: 16
+  lora_alpha: 16
+  lora_dropout: 0.05
+  bias: none
+  use_gradient_checkpointing: true
+  random_state: 3407
+  use_rslora: false
+  target_modules: all-linear
+  finetune_vision_layers: false
+data:
+  messages_train: data/processed/train_messages.jsonl
+  messages_eval: data/processed/eval_messages.jsonl
+  train_file: data/processed/train.jsonl
+  eval_file: data/processed/eval.jsonl
+  text_field: text
+  enable_thinking: false
+  strip_think: true
+  completion_only_loss: true
+  packing: false
+  probes_file: examples/probes.synthetic.jsonl
+train:
+  output_dir: outputs/swift15_qwen38_1c
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  warmup_steps: 30
+  max_steps: 150
+  num_train_epochs: null
+  learning_rate: 0.0001
+  lr_scheduler_type: cosine
+  logging_steps: 1
+  save_steps: 50
+  eval_steps: 50
+  save_total_limit: 3
+  optim: adamw_8bit
+  seed: 3407
+  dataset_num_proc: 1
+  report_to: none
+  bf16: true
+smoke:
+  max_steps: 50
+  save_steps: 50
+  max_seq_length: 1024
+  output_dir: outputs/swift15_smoke
+  note: 50-step smoke is not a quality evaluation. Confirm VRAM, disk and dependencies
+    before running.
+eval_policy:
+  holdout_file: data/processed/eval_messages.jsonl
+  probes_file: examples/probes.synthetic.jsonl
+  metrics:
+  - json_valid_rate_probe
+  - think_leak_rate
+  - loss_eval_holdout
+  note: Use independent, authorized held-out prompts; synthetic fixtures are not a
+    benchmark.
+export:
+  adapter_dir: adapters/swift15_qwen38_1c_lora
+  merged_dir: adapters/swift15_qwen38_1c_merged_16bit
+  gguf_dir: adapters/swift15_qwen38_1c_gguf
+  text_hf_dir: adapters/swift15_qwen38_1c_merged_text
+  gguf_quant: Q4_K_M
+  gguf_quant_fallback: Q4_K_M
+  gguf_filename: model-q4_k_m.gguf
+  runtime_key_after: local-study-q4-k-m

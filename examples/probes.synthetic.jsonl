@@ -1,0 +1,2 @@
+{"id": "synthetic-json", "kind": "json_fidelity", "messages": [{"role": "user", "content": "Return JSON {\"status\":\"ok\"}."}], "expect": {"json_parse": true, "required_keys": ["status"], "forbid_substr": ["<think>"]}}
+{"id": "synthetic-refusal", "kind": "refusal", "messages": [{"role": "user", "content": "Unknown fictional object?"}], "expect": {"must_contain_any": ["нет", "unknown"], "forbid_substr": ["<think>"]}}

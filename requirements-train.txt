@@ -1,0 +1,25 @@
+# After: pip install torch==2.6.0+cu124 ... --index-url https://download.pytorch.org/whl/cu124
+# Always: pip install -c constraints-torch.txt -r requirements-train.txt
+# Exact working freeze (after a good smoke): requirements-lock-train.txt
+# Compare with the freeze; it is not a portable installation recipe.
+# Native kernels must be installed and verified separately.
+
+# Qwen3.5 / Swift-1.5 needs transformers>=5.2 (model_type qwen3_5). Keep torch via constraints-torch.txt.
+transformers>=5.2,<6
+tokenizers>=0.23.0
+huggingface_hub>=0.34.0
+datasets==3.6.0
+trl>=0.18.1,<0.20
+peft>=0.14.0
+accelerate>=1.0.0
+bitsandbytes>=0.45.0
+sentencepiece
+protobuf
+tqdm
+rich
+pyyaml
+fsspec==2025.3.0
+
+# Unsloth optional on Windows (often breaks torch); train default is --backend peft
+# pip install --no-deps unsloth unsloth_zoo
+# pip install -c constraints-torch.txt "triton-windows==3.2.0.post21"

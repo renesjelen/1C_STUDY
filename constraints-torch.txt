@@ -1,0 +1,5 @@
+# Keep CUDA torch; do not let unsloth/xformers pull CPU torch.
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+torchaudio==2.6.0+cu124
+triton-windows==3.2.0.post21

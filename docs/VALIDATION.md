@@ -1,0 +1,27 @@
+# Validation / Проверки
+
+## Source-only Research Preview
+
+The frozen implementation snapshot was independently reviewed and exercised on Windows x64 with Python 3.10.9. The review verified the exact source file inventory, not the original private training workspace.
+
+| Check | Result |
+| --- | --- |
+| Frozen implementation inventory | 83/83 SHA-256 matches; 326,372 bytes |
+| Fresh CPU environment / pip check | Pass |
+| Editable install / resource access | Pass (checkout-based execution; standalone wheel not supported) |
+| CPU test suite | 14 passed; two deprecation warnings |
+| Python AST syntax check | 47 files |
+| Synthetic demo | 9 train / 3 eval, no overlap; two canned scorer checks passed |
+| Actual Studio Prepare action | 11 train / 1 eval, using separate synthetic input |
+| Both local UI launchers | HTTP 200; Train Portal SSE snapshot observed |
+| GGUF preflight with missing model/native tools | Expected BLOCKED; exit 0 means the report was written, not readiness |
+| GGUF safety checks | Mocked CPU tests for approval, paths and fresh outputs |
+| New GPU training and actual GGUF conversion | NOT RUN on this preview |
+
+The final independent review reproduced the CPU suite and demo in a separate clean checkout. The UI launchers/real Prepare were exercised in the immediately preceding repair snapshot; subsequent changes were confined to preflight and tests. The public GitHub CI is intended to rerun CPU checks; a green remote job must not be claimed before it actually runs.
+
+This is not a security certification or general model compatibility test. The original, separate historical RTX 3090 experiment is described in the README. Its data, weights, raw results and private workspace are **not** distributed here.
+
+## Русский
+
+Проверка публичной исходниковой версии выполнена на Windows x64 и Python 3.10.9. В отдельной чистой копии пройдены 14 из 14 CPU-тестов, проверка 47 Python-файлов, установка лёгкого окружения и синтетический сценарий 9/3 без пересечений. Обе локальные панели открывались, реальное задание Prepare обработало синтетический исходник (11/1), наблюдался SSE Train Portal. Проверки полного обучения с GPU и реальной конвертации GGUF в этой редакции не повторялись. Preflight без моделей и инструментов корректно сообщает BLOCKED; один код выхода не определяет готовность.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Локальная среда дообучения 1C_STUDY</title><desc id="desc">Две локальные панели управляют семью стадиями от проверки весов до экспорта GGUF; проверка и логи сопровождают этапы.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#84bfd0"/></marker></defs>
+<rect width="1280" height="720" fill="#081b2d"/><g font-family="Inter, Segoe UI, sans-serif">
+<text x="38" y="58" font-size="17" font-weight="700" fill="#75c5d5" letter-spacing="2">1C_STUDY  ·  WINDOWS WORKSTATION</text>
+<text x="38" y="108" font-size="36" font-weight="700" fill="#fff">Локальная среда дообучения LLM</text>
+<text x="38" y="142" font-size="19" fill="#bad1dc">Настройка, контролируемый запуск, проверка и экспорт без облачного трекера</text>
+<rect x="38" y="181" width="584" height="110" rx="14" fill="#14324a" stroke="#416c83"/>
+<text x="60" y="218" font-size="24" font-weight="700" fill="#fff">Studio UI  ·  :1788</text><text x="60" y="252" fill="#c0d7df" font-size="18">YAML · наборы данных · задания · конфигурация</text>
+<rect x="658" y="181" width="584" height="110" rx="14" fill="#14324a" stroke="#416c83"/>
+<text x="680" y="218" font-size="24" font-weight="700" fill="#fff">Train Portal  ·  :1790</text><text x="680" y="252" fill="#c0d7df" font-size="18">Стадии · SSE · step/loss · GPU · журнал</text>
+<path d="M330 291 V311 H950 V291 M640 311 V331" fill="none" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="38" y="331" width="158" height="128" rx="14" fill="#153149" stroke="#345b72"/><text x="54" y="360" fill="#9bd1dd" font-size="16" font-weight="600">01</text><text x="54" y="400" fill="#fff" font-size="23" font-weight="700">Веса</text><text x="54" y="430" fill="#b8d2dc" font-size="14">локальные файлы</text></g><path d="M196 395 H209" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="212" y="331" width="158" height="128" rx="14" fill="#153149" stroke="#345b72"/><text x="228" y="360" fill="#9bd1dd" font-size="16" font-weight="600">02</text><text x="228" y="400" fill="#fff" font-size="23" font-weight="700">Verify</text><text x="228" y="430" fill="#b8d2dc" font-size="14">чек-лист</text></g><path d="M370 395 H383" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="386" y="331" width="158" height="128" rx="14" fill="#153149" stroke="#345b72"/><text x="402" y="360" fill="#9bd1dd" font-size="16" font-weight="600">03</text><text x="402" y="400" fill="#fff" font-size="23" font-weight="700">Smoke</text><text x="402" y="430" fill="#b8d2dc" font-size="14">50 шагов</text></g><path d="M544 395 H557" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="560" y="331" width="158" height="128" rx="14" fill="#194d64" stroke="#60c3d6"/><text x="576" y="360" fill="#9bd1dd" font-size="16" font-weight="600">04</text><text x="576" y="400" fill="#fff" font-size="23" font-weight="700">QLoRA</text><text x="576" y="430" fill="#b8d2dc" font-size="14">150 шагов</text></g><path d="M718 395 H731" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="734" y="331" width="158" height="128" rx="14" fill="#153149" stroke="#345b72"/><text x="750" y="360" fill="#9bd1dd" font-size="16" font-weight="600">05</text><text x="750" y="400" fill="#fff" font-size="23" font-weight="700">Probes</text><text x="750" y="430" fill="#b8d2dc" font-size="14">5 узких проверок</text></g><path d="M892 395 H905" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="908" y="331" width="158" height="128" rx="14" fill="#153149" stroke="#345b72"/><text x="924" y="360" fill="#9bd1dd" font-size="16" font-weight="600">06</text><text x="924" y="400" fill="#fff" font-size="23" font-weight="700">Merge</text><text x="924" y="430" fill="#b8d2dc" font-size="14">BF16 · 18 шардов</text></g><path d="M1066 395 H1079" stroke="#84bfd0" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g><rect x="1082" y="331" width="158" height="128" rx="14" fill="#153149" stroke="#345b72"/><text x="1098" y="360" fill="#9bd1dd" font-size="16" font-weight="600">07</text><text x="1098" y="400" fill="#fff" font-size="23" font-weight="700">GGUF</text><text x="1098" y="430" fill="#b8d2dc" font-size="14">Q4_K_M</text></g>
+<path d="M38 481 H1242" stroke="#345b72" stroke-width="1.5"/>
+<rect x="38" y="505" width="1204" height="134" rx="14" fill="#102a40" stroke="#345b72"/><text x="60" y="543" font-size="21" font-weight="700" fill="#fff">Воспроизводимость</text>
+<text x="60" y="579" font-size="18" fill="#c5dbe4">Python venv · CUDA/PyTorch constraints · lock-файл · синтетические данные для демо</text>
+<text x="60" y="609" font-size="18" fill="#c5dbe4">Коды завершения · артефакты · явные гейты между стадиями · локальный журнал</text>
+<text x="38" y="680" font-size="16" fill="#9ac2ce">Схема исторически реализованного контура. Не доказательство качества модели или повторной GPU-приёмки.</text>
+</g></svg>

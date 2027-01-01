@@ -1,0 +1,2 @@
+# CPU and UI only. Optional GPU dependencies: requirements-train.txt.
+-r requirements-cpu.txt
