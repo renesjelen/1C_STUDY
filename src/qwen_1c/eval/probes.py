@@ -10,6 +10,7 @@ from qwen_1c.safety import require_gpu, local_model, workspace_path
 from typing import Any
 
 import yaml
+from qwen_1c.data.format_chat import DEFAULT_SYSTEM_PROMPT, resolve_system_prompt
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -233,6 +234,7 @@ def generate_completion(
     *,
     max_new_tokens: int = 512,
     temperature: float = 0.0,
+    system_prompt: str | None = DEFAULT_SYSTEM_PROMPT,
 ) -> str:
     from qwen_1c.data.format_chat import messages_to_text
 
@@ -240,7 +242,8 @@ def generate_completion(
         messages,
         tokenizer,
         add_generation_prompt=True,
-        ensure_system_prompt=False,
+        ensure_system_prompt=True,
+        system_prompt=system_prompt,
         enable_thinking=False,
         strip_think_blocks=True,
     )
@@ -279,6 +282,7 @@ def run_probes(
     Returns report dict with results + summary.
     """
     cfg = load_config(config_path)
+    system_prompt = resolve_system_prompt(cfg)
     eval_pol = cfg.get("eval_policy") or {}
     probes_file = Path(
         probes_path
@@ -313,6 +317,7 @@ def run_probes(
                 probe["messages"],
                 max_new_tokens=max_new_tokens,
                 temperature=temperature,
+                system_prompt=system_prompt,
             )
         row = score_probe(probe, completion)
         results.append(row)

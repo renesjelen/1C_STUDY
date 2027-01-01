@@ -13,6 +13,7 @@ from qwen_1c.safety import require_gpu, local_model, fresh_dir, workspace_path
 from typing import Any
 
 import yaml
+from qwen_1c.data.format_chat import DEFAULT_SYSTEM_PROMPT, resolve_system_prompt
 
 
 def _portal_emit(stage: str, message: str, **kwargs: Any) -> None:
@@ -51,6 +52,7 @@ def _build_prompt_completion_dataset(
     tokenizer: Any,
     *,
     enable_thinking: bool = False,
+    system_prompt: str | None = DEFAULT_SYSTEM_PROMPT,
 ):
     from datasets import Dataset
 
@@ -65,7 +67,7 @@ def _build_prompt_completion_dataset(
         try:
             records.append(
                 conversation_to_prompt_completion(
-                    item, tokenizer, enable_thinking=enable_thinking
+                    item, tokenizer, enable_thinking=enable_thinking, system_prompt=system_prompt
                 )
             )
         except ValueError:
@@ -187,6 +189,7 @@ def run_training(
     length_stats_only: bool = False,
 ) -> None:
     cfg = load_config(config_path)
+    system_prompt = resolve_system_prompt(cfg)
     model_cfg = dict(cfg["model"])
     model_cfg["name"] = local_model(model_cfg["name"])
     if model_cfg.get("tokenizer_source"):
@@ -238,7 +241,7 @@ def run_training(
 
         tokenizer = AutoTokenizer.from_pretrained(tok_src, trust_remote_code=False, local_files_only=True)
         ds = _build_prompt_completion_dataset(
-            messages_train, tokenizer, enable_thinking=enable_thinking
+            messages_train, tokenizer, enable_thinking=enable_thinking, system_prompt=system_prompt
         )
         stats = _length_stats(ds, tokenizer, int(model_cfg["max_seq_length"]))
         out = workspace_path(f"pipeline/out/token_length_stats-{uuid.uuid4().hex[:12]}.json", "pipeline/out")
@@ -259,7 +262,7 @@ def run_training(
     model, tokenizer = _load_peft_stack(model_cfg, lora_cfg)
 
     train_dataset = _build_prompt_completion_dataset(
-        messages_train, tokenizer, enable_thinking=enable_thinking
+        messages_train, tokenizer, enable_thinking=enable_thinking, system_prompt=system_prompt
     )
     stats = _length_stats(
         train_dataset, tokenizer, int(model_cfg["max_seq_length"])
@@ -274,7 +277,7 @@ def run_training(
     messages_eval = workspace_path(data_cfg.get("messages_eval") or "data/processed/eval_messages.jsonl", "data/processed")
     if messages_eval.is_file():
         eval_dataset = _build_prompt_completion_dataset(
-            messages_eval, tokenizer, enable_thinking=enable_thinking
+            messages_eval, tokenizer, enable_thinking=enable_thinking, system_prompt=system_prompt
         )
 
     max_len = int(model_cfg["max_seq_length"])

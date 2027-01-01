@@ -15,6 +15,8 @@ from qwen_1c.studio.paths import CONFIG_PATH, ROOT, STATE_PATH, ensure_dirs
 
 def validate_config(data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(data, dict): raise ValueError("Expected YAML mapping")
+    from qwen_1c.data.format_chat import resolve_system_prompt
+    resolve_system_prompt(data)
     paths={"model":{"name":"models","tokenizer_source":"models","expected_local_dir":"models"},"train":{"output_dir":"outputs"},"smoke":{"output_dir":"outputs"},"export":{"adapter_dir":"adapters","merged_dir":"adapters","gguf_dir":"adapters","text_hf_dir":"adapters","bf16_input":"adapters"},"data":{"messages_train":"data/processed","messages_eval":"data/processed","train_file":"data/processed","eval_file":"data/processed"}}
     for section, keys in paths.items():
         obj=data.get(section) or {}

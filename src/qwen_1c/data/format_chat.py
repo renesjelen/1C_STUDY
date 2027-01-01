@@ -8,6 +8,9 @@ from pathlib import Path
 from typing import Any
 
 
+DEFAULT_SYSTEM_PROMPT = "You are a helpful assistant."
+
+# Legacy domain prompt, available only when explicitly selected.
 SYSTEM_PROMPT_1C = (
     "Ты — эксперт по платформе 1С:Предприятие. "
     "Помогаешь с языком BSL, языком запросов, метаданными, "
@@ -32,6 +35,9 @@ def strip_think_messages(messages: list[dict[str, Any]]) -> list[dict[str, str]]
     cleaned: list[dict[str, str]] = []
     for m in messages:
         role = str(m.get("role") or "")
+        if role == "system":
+            cleaned.append(dict(m))  # Keep explicit instructions verbatim.
+            continue
         content = strip_think(str(m.get("content") or ""))
         cleaned.append({"role": role, "content": content})
     return cleaned
@@ -56,11 +62,29 @@ def load_conversations(path: str | Path) -> list[dict[str, Any]]:
     return rows
 
 
-def ensure_system(messages: list[dict[str, str]], system: str | None = None) -> list[dict[str, str]]:
-    """Добавляет system-промпт, если его ещё нет."""
-    system = system or SYSTEM_PROMPT_1C
-    if messages and messages[0].get("role") == "system":
-        return messages
+def validate_system_prompt(value: Any) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("prompt.system must be a non-empty string or null (disable injection)")
+    return value
+
+
+def resolve_system_prompt(config: dict[str, Any]) -> str | None:
+    """One configuration contract shared by SFT, evaluation, chat and UI."""
+    if not isinstance(config, dict):
+        raise ValueError("Expected configuration mapping")
+    section = config.get("prompt", {})
+    if not isinstance(section, dict) or set(section) - {"system"}:
+        raise ValueError("prompt must be a mapping with optional system field")
+    return validate_system_prompt(section.get("system", DEFAULT_SYSTEM_PROMPT))
+
+
+def ensure_system(messages: list[dict[str, str]], system: str | None = DEFAULT_SYSTEM_PROMPT) -> list[dict[str, str]]:
+    """Preserve every explicit system message; add only the selected fallback."""
+    system = validate_system_prompt(system)
+    if system is None or any(m.get("role") == "system" for m in messages):
+        return list(messages)
     return [{"role": "system", "content": system}, *messages]
 
 
@@ -92,12 +116,13 @@ def messages_to_text(
     *,
     add_generation_prompt: bool = False,
     ensure_system_prompt: bool = True,
+    system_prompt: str | None = DEFAULT_SYSTEM_PROMPT,
     enable_thinking: bool = False,
     strip_think_blocks: bool = True,
 ) -> str:
     """Рендерит диалог через tokenizer.apply_chat_template (thinking OFF по умолчанию)."""
     msgs = strip_think_messages(messages) if strip_think_blocks else list(messages)
-    msgs = ensure_system(msgs) if ensure_system_prompt else msgs
+    msgs = ensure_system(msgs, system_prompt) if ensure_system_prompt else msgs
     return _apply_chat_template(
         tokenizer,
         msgs,
@@ -111,16 +136,14 @@ def conversation_to_prompt_completion(
     tokenizer: Any,
     *,
     enable_thinking: bool = False,
+    system_prompt: str | None = DEFAULT_SYSTEM_PROMPT,
 ) -> dict[str, Any]:
     """
     prompt = system+user… (+ generation prompt), completion = assistant без <think>.
     Формат для TRL SFTTrainer + completion_only_loss=True.
     """
     raw = item.get("messages") or []
-    msgs = strip_think_messages(raw)
-    # уже есть system в KA-данных; ensure_system только если нет
-    if not msgs or msgs[0].get("role") != "system":
-        msgs = ensure_system(msgs)
+    msgs = ensure_system(strip_think_messages(raw), system_prompt)
 
     if not msgs or msgs[-1].get("role") != "assistant":
         raise ValueError(f"id={item.get('id')}: last message must be assistant")
@@ -149,6 +172,7 @@ def conversation_to_record(
     *,
     text_field: str = "text",
     enable_thinking: bool = False,
+    system_prompt: str | None = DEFAULT_SYSTEM_PROMPT,
 ) -> dict[str, Any]:
     """LM-запись (полный text). Для SFT предпочтительнее conversation_to_prompt_completion."""
     messages = item["messages"]
@@ -157,6 +181,7 @@ def conversation_to_record(
         tokenizer,
         enable_thinking=enable_thinking,
         strip_think_blocks=True,
+        system_prompt=system_prompt,
     )
     out: dict[str, Any] = {text_field: text}
     for key in ("id", "tags", "source", "reasoning", "domain", "type", "subtype"):

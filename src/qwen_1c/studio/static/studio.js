@@ -81,7 +81,7 @@
     `;
   }
 
-  function renderModelForm(cfg) {
+  function renderModelForm(cfg, effectivePrompt) {
     const m = cfg.model || {};
     $("#modelForm").innerHTML = [
       field("m_name", "HF model name", m.name),
@@ -90,7 +90,12 @@
       field("m_4bit", "load_in_4bit", !!m.load_in_4bit, "checkbox"),
       field("m_off", "offload_embedding", !!m.offload_embedding, "checkbox"),
       field("m_fft", "full_finetuning", !!m.full_finetuning, "checkbox"),
+      '<label class="field"><span>System prompt (fallback)</span><textarea id="m_system" rows="4"></textarea></label>',
+      field("m_no_system", "Disable default system prompt", effectivePrompt === null, "checkbox"),
     ].join("");
+    $("#m_system").value = effectivePrompt ?? "";
+    $("#m_system").disabled = effectivePrompt === null;
+    $("#m_no_system").onchange = () => { $("#m_system").disabled = $("#m_no_system").checked; };
   }
 
   function renderTrainForm(cfg) {
@@ -169,7 +174,7 @@
     state.config = cfg.data;
     $("#rawYaml").value = cfg.raw;
     renderOverview(ov);
-    renderModelForm(cfg.data);
+    renderModelForm(cfg.data, cfg.system_prompt);
     renderTrainForm(cfg.data);
     renderExportForm(cfg.data);
     renderDataset(ov);
@@ -235,15 +240,19 @@
   function bind() {
     setTabs();
 
-    $("#saveModelBtn").onclick = () => patchConfig((cfg) => {
-      cfg.model = cfg.model || {};
-      cfg.model.name = $("#m_name").value.trim();
-      cfg.model.runtime_key = $("#m_runtime").value.trim();
-      cfg.model.max_seq_length = Number($("#m_seq").value);
-      cfg.model.load_in_4bit = $("#m_4bit").checked;
-      cfg.model.offload_embedding = $("#m_off").checked;
-      cfg.model.full_finetuning = $("#m_fft").checked;
-    });
+    $("#saveModelBtn").onclick = () => {
+      if (!$("#m_no_system").checked && !$("#m_system").value.trim()) return toast("System prompt must not be empty; disable it explicitly instead.", true);
+      return patchConfig((cfg) => {
+        cfg.model = cfg.model || {};
+        cfg.model.name = $("#m_name").value.trim();
+        cfg.model.runtime_key = $("#m_runtime").value.trim();
+        cfg.model.max_seq_length = Number($("#m_seq").value);
+        cfg.model.load_in_4bit = $("#m_4bit").checked;
+        cfg.model.offload_embedding = $("#m_off").checked;
+        cfg.model.full_finetuning = $("#m_fft").checked;
+        cfg.prompt = {system: $("#m_no_system").checked ? null : $("#m_system").value};
+      });
+    };
 
     $("#saveTrainBtn").onclick = () => patchConfig((cfg) => {
       cfg.train = cfg.train || {};

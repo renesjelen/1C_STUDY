@@ -30,3 +30,9 @@ This is not a security certification or general model compatibility test. The or
 ## Post-publication console compatibility
 
 Initial Windows CI: Python 3.12 pytest passed, but the CPU demo failed when the CP1252 console could not encode an arrow; Python 3.10 was cancelled by fail-fast. A console-only fallback now escapes unsupported glyphs without changing UTF-8 data files. Local Windows Python 3.10.9 testing: 16 pytest tests passed, including real CLI runs under strict CP1252 and CP1251 with non-ASCII paths and exact dataset-content comparisons. Both standalone CPU demos also passed. Updated remote CI is pending independent verification. The frozen implementation figures above remain historical.
+
+## 0.2.0 Research Preview: configurable system prompt (local validation)
+
+Local Windows CPU tests exercise default/custom/legacy/null prompts, explicit message precedence, SFT formatting, mocked model formatting and probe dispatch, CLI chat with mocked model execution, and Studio config roundtrip. Full GPU training and real model inference were not run for this change. Synthetic scorer checks still test only canned outputs. Historical snapshot figures above remain unchanged.
+
+Version metadata and both local API versions are synchronized to 0.2.0. The v0.1.0 tag and independent frozen source snapshot remain historical. New remote CI and publication are not asserted by these local checks.

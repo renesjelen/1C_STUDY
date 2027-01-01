@@ -4,7 +4,7 @@
 
 Base URL: https://raw.githubusercontent.com/renesjelen/1C_STUDY/main/
 
-Source-only Research Preview. CPU demo, local UI and tests are verified on Windows; the historical full GPU run is not a new clean environment qualification. The exact historical causal-conv1d commit and wheel hash are not preserved. No models, private datasets, credentials or binaries are distributed. 1C/BSL is the historical dataset domain, and the fallback system prompt and chat CLI are 1C-specific. Other domains can use explicit system messages and their own probes; the current training implementation targets the Qwen3.5 family. The 1C configuration-work experiment succeeded in executing training, merge and conversion, but its costs have not yet been justified by demonstrated quality improvement.
+Version 0.2.0, source-only Research Preview. CPU demo, local UI and tests are verified on Windows; the historical full GPU run is not a new clean environment qualification. The exact historical causal-conv1d commit and wheel hash are not preserved. No models, private datasets, credentials or binaries are distributed. 1C/BSL is the historical dataset domain. The configurable prompt.system uses a neutral default across SFT, model-backed probes and interactive chat; 1C is explicit opt-in and existing system messages stay verbatim. Other domains must use their own holdout and probes. The current training implementation targets the Qwen3.5 family. The 1C configuration-work experiment succeeded in executing training, merge and conversion, but its costs have not yet been justified by demonstrated quality improvement.
 
 ## Start here
 
@@ -58,6 +58,7 @@ Source-only Research Preview. CPU demo, local UI and tests are verified on Windo
 
 ## Optional
 
+- [Release history](CHANGELOG.md): 0.2.0 domain prompt behavior and historical tag.
 - [Release v0.1.0](https://github.com/renesjelen/1C_STUDY/releases/tag/v0.1.0): Original source-preview tag; main contains subsequent documentation updates.
 - [Repository](https://github.com/renesjelen/1C_STUDY): Browse the source and Git history.
 - [llms.txt proposal](https://llmstxt.org/): Format reference; it does not guarantee discovery or index inclusion.

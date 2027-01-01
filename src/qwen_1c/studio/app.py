@@ -1,6 +1,7 @@
 """FastAPI: студия дообучения 1С × Swift-Qwen."""
 
 from __future__ import annotations
+from qwen_1c import __version__
 
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,7 @@ TEMPLATES = Jinja2Templates(directory=str(HERE / "templates"))
 
 def create_app() -> FastAPI:
     ensure_dirs()
-    app = FastAPI(title="1C Study Studio", version="0.1.0")
+    app = FastAPI(title="1C Study Studio", version=__version__)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]"])
     @app.middleware("http")
     async def local_origin(request, call_next):
@@ -51,10 +52,13 @@ def create_app() -> FastAPI:
 
     @app.get("/api/config")
     def api_config_get():
+        from qwen_1c.data.format_chat import resolve_system_prompt
+        cfg = state_mod.load_config()
         return {
             "path": "configs/train_qlora.yaml",
-            "data": state_mod.load_config(),
+            "data": cfg,
             "raw": state_mod.load_config_raw(),
+            "system_prompt": resolve_system_prompt(cfg),
         }
 
     @app.put("/api/config")

@@ -3,5 +3,5 @@ message: "If you use this software, cite the source repository and revision."
 title: "1C_STUDY — Local LLM Fine-Tuning Studio for Windows"
 authors:
   - name: "1C Study contributors"
-version: 0.1.0
+version: 0.2.0
 license: MIT

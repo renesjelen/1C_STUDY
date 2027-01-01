@@ -1,10 +1,14 @@
 # 1C_STUDY — Local LLM Fine-Tuning on Windows: QLoRA on your own PC
 
+**Version 0.2.0 — Research Preview.** Configurable system prompts are shared across training, probes, chat and Studio. See [release history](CHANGELOG.md). The historic v0.1.0 tag remains unchanged; GPU qualification was not repeated for this version.
+
 [Русский README](README.ru.md) · [Windows setup](docs/WINDOWS.md) · [Native GPU build](docs/WINDOWS-NATIVE-GPU.md) · [Dataset format](docs/DATASET.md) · [Architecture](docs/PROJECT-MAP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Validation](docs/VALIDATION.md) · [AI documentation index](llms.txt)
 
 A local, Windows-first workspace for fine-tuning an LLM on your own PC and compatible NVIDIA GPU. It provides tools for preparing chat datasets, running QLoRA supervised fine-tuning, checking model responses, merging adapters and exporting GGUF. The reference experiment used a 27B Swift-Qwen model on one RTX 3090. The source preview does **not** contain a trained model, credentials, private training data or compiled third-party binaries. Model compatibility is not universal.
 
-**What is specific to 1C?** The historical dataset and domain probes focused on 1C/BSL, and the fallback system prompt and chat CLI are 1C-oriented. The dataset preparation, QLoRA workflow, evaluation, merge and export tooling can be reused for another domain with explicit system messages, domain-specific probes and compatible model/configuration. Training currently uses the Qwen3.5-family causal-LM implementation, so this is not a universal trainer for every model architecture or GPU. The RTX 3090 stack is a documented reference. The 1C configuration-work experiment was an engineering success (training, merge and conversion completed), but the cost of environment setup and over 52 hours of successful GPU runs is not yet justified by demonstrated quality gains. The value here is the reusable workflow and hard-won Windows setup.
+**What is specific to 1C?** The historical dataset and domain probes focused on 1C/BSL; the workflow now uses a configurable system prompt with a neutral default across SFT, evaluation and chat. 1C is an explicit opt-in example. The dataset preparation, QLoRA workflow, evaluation, merge and export tooling can be reused for another domain with your own prompts, domain-specific probes and compatible model/configuration. Training currently uses the Qwen3.5-family causal-LM implementation, so this is not a universal trainer for every model architecture or GPU. The RTX 3090 stack is a documented reference. The 1C configuration-work experiment was an engineering success (training, merge and conversion completed), but the cost of environment setup and over 52 hours of successful GPU runs is not yet justified by demonstrated quality gains. The value here is the reusable workflow and hard-won Windows setup.
+
+Set the domain instruction in `prompt.system` (see [dataset and prompt settings](docs/DATASET.md)); it applies to SFT, model-backed probes and CLI chat. Default: `You are a helpful assistant.`; `null` disables tool-injected system text. Explicit conversation system messages always win. Use the same configuration when training and evaluating, including older 1C adapters.
 
 ## Start without a GPU
 From a checkout, in PowerShell:
@@ -138,7 +142,7 @@ Use the [llms.txt index](llms.txt) to find versioned documentation and entry poi
 ## FAQ: fine-tuning a local LLM on your own Windows PC
 
 ### Is the tool only for 1C (BSL)?
-No. The workflow is reusable for different supervised chat datasets. Provide an explicit system message in each conversation and replace the domain probes; the fallback prompt and chat CLI remain 1C-specific. Start with the [dataset format](docs/DATASET.md). Other model families require verified model-specific adaptations.
+No. Choose `prompt.system` in the YAML configuration (or Studio’s Model panel) and replace the domain probes. Explicit system messages in each conversation retain precedence and are preserved verbatim. See [dataset format and system prompt](docs/DATASET.md). Other model families require verified model-specific adaptations.
 
 ### Can I fine-tune an LLM on my own NVIDIA GPU?
 Yes, QLoRA is the reference method here. The historical 27B run used a single RTX 3090 with 24 GiB VRAM. It does not establish that all NVIDIA GPUs or model sizes are supported. Review memory, driver, native dependencies, model license and storage before training.
