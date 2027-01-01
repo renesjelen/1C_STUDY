@@ -1,0 +1,6 @@
+# Historical observed local wheel-build tooling pins (not a causal-conv1d commit).
+setuptools==78.1.0
+wheel==0.48.0
+packaging==26.3
+ninja==1.13.2
+fla-core==0.6.0

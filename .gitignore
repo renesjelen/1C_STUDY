@@ -24,3 +24,5 @@ pipeline/out/
 src/qwen_1c/portal/static/live.json
 src/qwen_1c/portal/static/stack.json
 src/qwen_1c/portal/static/projectmap.html
+/.native-build/
+*.whl

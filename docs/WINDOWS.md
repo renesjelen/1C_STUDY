@@ -14,6 +14,8 @@ $py = ".\.venv\Scripts\python.exe"
 Second terminal: `& $py scripts/train_portal.py --port 1790` (set $py again). Ports are configurable; both scripts reject non-loopback hosts. No auth is implemented: do not expose them through a public proxy. The UI text is mainly Russian. CPU workflows need no model or NVIDIA driver; installing dependencies requires their package source, but the demo itself is offline.
 
 ## GPU reference only / Исторический GPU стек
+
+For the complete native dependency reproduction route, including the reviewed causal-conv1d pin, build and optional kernel diagnostic, see [Windows native GPU stack](WINDOWS-NATIVE-GPU.md). Полная инструкция по нативной сборке и её ограничениям — по этой ссылке.
 The historical successful run used Windows x64, Python 3.12.10, RTX 3090 24 GB, PyTorch 2.6.0+cu124, CUDA toolkit 12.4, and model-specific optimized extensions. Exact historical package snapshot: [requirements-lock-train.txt](../requirements-lock-train.txt); it is evidence, **not** a portable lock file. Create a **separate** Python 3.12 venv. Keep the CPU environment intact.
 ```powershell
 py -3.12 -m venv .venv-gpu
