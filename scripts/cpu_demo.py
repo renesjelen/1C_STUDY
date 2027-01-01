@@ -3,6 +3,7 @@ import argparse,json,sys,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
+from qwen_1c.console import safe_print as print
 from qwen_1c.data.prepare_dataset import build_processed_splits
 from qwen_1c.eval.probes import run_probes
 from qwen_1c.safety import workspace_path

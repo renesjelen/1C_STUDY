@@ -15,7 +15,7 @@ models/
 adapters/
 outputs/
 tools/
-data/
+/data/
 pipeline/out/
 *.safetensors
 *.gguf

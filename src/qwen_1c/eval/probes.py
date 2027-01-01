@@ -1,6 +1,7 @@
 """Generate + score eval probes for Swift/Qwen peft adapters."""
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import json
 import re

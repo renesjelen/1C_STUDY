@@ -1,6 +1,7 @@
 """SFT QLoRA: peft+bnb, thinking OFF, assistant-only loss, packing=False."""
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import argparse
 import json

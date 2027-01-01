@@ -1,6 +1,7 @@
 """Export text+MTP HF folder from merged Qwen3.5 ConditionalGeneration."""
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import json
 import shutil

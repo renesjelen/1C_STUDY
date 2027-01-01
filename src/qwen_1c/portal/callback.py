@@ -1,6 +1,7 @@
 """HuggingFace TrainerCallback → portal events (newline stdout + bus)."""
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import sys
 import time

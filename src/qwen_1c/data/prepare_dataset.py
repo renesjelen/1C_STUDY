@@ -1,6 +1,7 @@
 """Сборка train/eval JSONL из сырых диалогов."""
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import argparse
 import json

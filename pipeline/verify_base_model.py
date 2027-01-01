@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Prefer Swift-1.5 canon; fall back to alternate locations / legacy
 sys.path.insert(0,str(ROOT / "src"))
+from qwen_1c.console import safe_print as print
 from qwen_1c.safety import workspace_path, simple_filename
 CANDIDATES = [ROOT / "models" / "base-model"]
 REQUIRED_META = [

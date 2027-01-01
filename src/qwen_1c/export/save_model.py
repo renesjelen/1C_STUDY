@@ -1,6 +1,7 @@
 """Экспорт LoRA / merged / GGUF после обучения."""
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import argparse
 from pathlib import Path

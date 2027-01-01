@@ -1,4 +1,5 @@
 """Local PEFT chat; CPU demo does not import this model stack."""
+from qwen_1c.console import safe_print as print
 import argparse
 from pathlib import Path
 from qwen_1c.data.format_chat import SYSTEM_PROMPT_1C

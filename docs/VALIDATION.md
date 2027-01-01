@@ -25,3 +25,8 @@ This is not a security certification or general model compatibility test. The or
 ## Русский
 
 Проверка публичной исходниковой версии выполнена на Windows x64 и Python 3.10.9. В отдельной чистой копии пройдены 14 из 14 CPU-тестов, проверка 47 Python-файлов, установка лёгкого окружения и синтетический сценарий 9/3 без пересечений. Обе локальные панели открывались, реальное задание Prepare обработало синтетический исходник (11/1), наблюдался SSE Train Portal. Проверки полного обучения с GPU и реальной конвертации GGUF в этой редакции не повторялись. Preflight без моделей и инструментов корректно сообщает BLOCKED; один код выхода не определяет готовность.
+
+
+## Post-publication console compatibility
+
+Initial Windows CI: Python 3.12 pytest passed, but the CPU demo failed when the CP1252 console could not encode an arrow; Python 3.10 was cancelled by fail-fast. A console-only fallback now escapes unsupported glyphs without changing UTF-8 data files. Local Windows Python 3.10.9 testing: 16 pytest tests passed, including real CLI runs under strict CP1252 and CP1251 with non-ASCII paths and exact dataset-content comparisons. Both standalone CPU demos also passed. Updated remote CI is pending independent verification. The frozen implementation figures above remain historical.

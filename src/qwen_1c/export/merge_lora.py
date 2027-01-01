@@ -7,6 +7,7 @@ machines with enough RAM/VRAM.
 """
 
 from __future__ import annotations
+from qwen_1c.console import safe_print as print
 
 import gc
 import json
