@@ -1,0 +1,63 @@
+# 1C_STUDY
+
+> Local Windows-first LLM fine-tuning workspace for preparing chat datasets, running QLoRA, evaluating model responses, merging LoRA and exporting text-only GGUF. The historical 27B Swift-Qwen run used one RTX 3090 with 24 GiB VRAM.
+
+Base URL: https://raw.githubusercontent.com/renesjelen/1C_STUDY/main/
+
+Source-only Research Preview. CPU demo, local UI and tests are verified on Windows; the historical full GPU run is not a new clean environment qualification. The exact historical causal-conv1d commit and wheel hash are not preserved. No models, private datasets, credentials or binaries are distributed. 1C/BSL is the historical dataset domain, and the fallback system prompt and chat CLI are 1C-specific. Other domains can use explicit system messages and their own probes; the current training implementation targets the Qwen3.5 family. The 1C configuration-work experiment succeeded in executing training, merge and conversion, but its costs have not yet been justified by demonstrated quality improvement.
+
+## Start here
+
+- [README](README.md): Scope, GPU reference, CPU quickstart, repository map and FAQ.
+- [Русский README](README.ru.md): Guide in Russian.
+- [Windows setup](docs/WINDOWS.md): Install and separate CPU/GPU environments.
+- [Windows native GPU guide](docs/WINDOWS-NATIVE-GPU.md): Toolkit 12.4, MSVC 19.3x, reviewed upstream revisions, build flags, verification steps.
+- [Historical stack](docs/gpu-stack-observed.json): Sanitized UI snapshot of 113 items.
+- [Historical package freeze](requirements-lock-train.txt): 108 retained version entries, not a complete reproduction.
+- [GPU build requirements](requirements-gpu-build.txt): Observed auxiliary build package pins.
+- [GPU reference dependencies](requirements-gpu-reference.txt): Direct reference version pins.
+- [Torch constraints](constraints-torch.txt): CUDA torch and compatible Triton versions.
+- [Troubleshooting](docs/TROUBLESHOOTING.md): Historical failed attempts and diagnosis.
+
+## Architecture, model and data
+
+- [Project map](docs/PROJECT-MAP.md): Curated source and workflow map.
+- [Base model notes](docs/BASE-MODEL.md): Authorized local model and compatibility requirements.
+- [Dataset format](docs/DATASET.md): Chat JSONL preparation and data policy.
+- [Validation](docs/VALIDATION.md): Historical evidence, current CPU verification and limitations.
+- [Training config](configs/train_qlora.yaml): QLoRA, data, smoke, evaluation and export parameters.
+- [Pipeline diagram](docs/assets/training-pipeline.ru.svg): Visual overview in Russian.
+
+## Entry points
+
+- [CPU demo](scripts/cpu_demo.py): Synthetic 9/3 dataset split and two canned scorer checks; no LLM training.
+- [Studio](scripts/studio.py): Local job UI on port 1788.
+- [Train Portal](scripts/train_portal.py): Local lifecycle and progress UI on port 1790.
+- [GPU metadata diagnostics](scripts/native_gpu_diagnostics.py): Default read-only checks; explicit optional kernel test.
+- [Windows native build](scripts/windows_native_gpu.ps1): Local reviewed-source wheel build; does not install packages or drivers.
+- [Dataset preparation](scripts/prepare_data.py): CLI entry point to build train/eval data.
+- [Training](scripts/train.py): Explicit opt-in local training entry.
+- [Probe evaluation](pipeline/run_eval_probes.py): Local evaluation with model or adapter.
+- [Merge](pipeline/run_merge.py): Merge adapters into HF weights.
+- [GGUF preflight](pipeline/run_gguf_preflight.py): Check prerequisites; a report is not necessarily READY.
+- [GGUF export](pipeline/run_gguf.py): Text-only conversion and quantization.
+
+## Source and verification
+
+- [Data preparation](src/qwen_1c/data/prepare_dataset.py): Validated splitting.
+- [Training implementation](src/qwen_1c/train/sft_train.py): QLoRA training.
+- [Probe scorer](src/qwen_1c/eval/probes.py): Evaluation checks.
+- [Studio routes](src/qwen_1c/studio/app.py): Local UI and job orchestration.
+- [Train Portal routes](src/qwen_1c/portal/app.py): Local stage control and progress.
+- [GPU diagnosis tests](tests/test_native_gpu_diagnostics.py): CPU metadata and fail-closed paths.
+- [Safety tests](tests/test_public_preview.py): Dataset, paths and loopback guards.
+- [CI workflow](.github/workflows/cpu.yml): Windows CPU test matrix.
+- [Security](SECURITY.md): Reporting and scope.
+- [License](LICENSE): MIT for original project code.
+- [Third-party notices](THIRD_PARTY.md): Separate external licenses.
+
+## Optional
+
+- [Release v0.1.0](https://github.com/renesjelen/1C_STUDY/releases/tag/v0.1.0): Original source-preview tag; main contains subsequent documentation updates.
+- [Repository](https://github.com/renesjelen/1C_STUDY): Browse the source and Git history.
+- [llms.txt proposal](https://llmstxt.org/): Format reference; it does not guarantee discovery or index inclusion.

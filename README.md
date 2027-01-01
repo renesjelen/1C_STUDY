@@ -1,8 +1,10 @@
 # 1C_STUDY — Local LLM Fine-Tuning on Windows: QLoRA on your own PC
 
-[Русский README](README.ru.md) · [Windows setup](docs/WINDOWS.md) · [Native GPU build](docs/WINDOWS-NATIVE-GPU.md) · [Dataset format](docs/DATASET.md) · [Architecture](docs/PROJECT-MAP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Validation](docs/VALIDATION.md)
+[Русский README](README.ru.md) · [Windows setup](docs/WINDOWS.md) · [Native GPU build](docs/WINDOWS-NATIVE-GPU.md) · [Dataset format](docs/DATASET.md) · [Architecture](docs/PROJECT-MAP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Validation](docs/VALIDATION.md) · [AI documentation index](llms.txt)
 
 A local, Windows-first workspace for fine-tuning an LLM on your own PC and compatible NVIDIA GPU. It provides tools for preparing chat datasets, running QLoRA supervised fine-tuning, checking model responses, merging adapters and exporting GGUF. The reference experiment used a 27B Swift-Qwen model on one RTX 3090. The source preview does **not** contain a trained model, credentials, private training data or compiled third-party binaries. Model compatibility is not universal.
+
+**What is specific to 1C?** The historical dataset and domain probes focused on 1C/BSL, and the fallback system prompt and chat CLI are 1C-oriented. The dataset preparation, QLoRA workflow, evaluation, merge and export tooling can be reused for another domain with explicit system messages, domain-specific probes and compatible model/configuration. Training currently uses the Qwen3.5-family causal-LM implementation, so this is not a universal trainer for every model architecture or GPU. The RTX 3090 stack is a documented reference. The 1C configuration-work experiment was an engineering success (training, merge and conversion completed), but the cost of environment setup and over 52 hours of successful GPU runs is not yet justified by demonstrated quality gains. The value here is the reusable workflow and hard-won Windows setup.
 
 ## Start without a GPU
 From a checkout, in PowerShell:
@@ -68,10 +70,8 @@ $gpu = '.\.venv-gpu\Scripts\python.exe'
 powershell -NoProfile -File scripts/windows_native_gpu.ps1
 ```
 
-With a reviewed local clone and full commit hash, compatible toolkit and VS path selected as described in the guide, explicitly build a wheel (no installation):
-```powershell
-powershell -NoProfile -File scripts/windows_native_gpu.ps1 -Mode BuildWheel -ApproveSourceBuild -CudaRoot $cuda -VcVars64 $vc -CausalCommit $commit
-```
+To build causal-conv1d, first complete sections 2 and 3 of the [native reproduction guide](docs/WINDOWS-NATIVE-GPU.md): review a concrete upstream commit and set the matching CUDA and vcvars64 paths. The two upstream commit hashes are documented candidates, not a recovered historical pin. The build command there constructs a local wheel without installing it. Do not copy a command with unset variables.
+
 The wheel's SHA-256 is printed; inspect it and install separately only if approved. If no other GPU workload is active, the optional tiny kernel check is explicitly gated:
 ```powershell
 $env:QWEN1C_ENABLE_GPU='1'
@@ -110,7 +110,35 @@ flowchart LR
 ```
 GPU work is opt-in. Read the [Windows setup](docs/WINDOWS.md) and [model notes](docs/BASE-MODEL.md) first; expect large local storage and hours of training. No model downloads are performed by the provided launchers. The historical 50-step smoke and 150-step run are evidence of an executed workflow, not a controlled quality improvement study. No clean GPU retraining or universal platform compatibility is claimed for this preview.
 
+## Repository map: where to start
+
+| Document or directory | When to open it |
+| --- | --- |
+| [Windows setup](docs/WINDOWS.md) | First install; choose separate CPU and GPU environments. |
+| [Native GPU guide](docs/WINDOWS-NATIVE-GPU.md) | Before building CUDA extensions: compatible MSVC, upstream revisions, flags and kernel checks. |
+| [Observed stack](docs/gpu-stack-observed.json), [package freeze](requirements-lock-train.txt) | Compare exact historical versions, including 108 retained freeze entries. |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Slow fallback, CUDA/compiler conflicts, model type and encoding failures. |
+| [Base model](docs/BASE-MODEL.md), [dataset format](docs/DATASET.md) | Before selecting authorized weights or preparing training data. |
+| [Project map](docs/PROJECT-MAP.md), [validation](docs/VALIDATION.md) | Trace implementation boundaries and distinguish historical runs from current checks. |
+| [Training config](configs/train_qlora.yaml), [scripts](scripts/), [pipeline](pipeline/) | Configure and launch preparation, training, evaluation and export. |
+| [Source package](src/qwen_1c/), [tests](tests/), [examples](examples/) | Inspect implementation and reproduce bounded CPU checks. |
+
+## Architecture decisions and trade-offs
+
+- Separate CPU/UI and GPU environments. Lock CUDA PyTorch before the other libraries; avoid allowing an optional install to change the working runtime.
+- Triton 3.2 and SM 8.6 are reference constraints for PyTorch 2.6 and RTX 3090, not settings for every GPU. Other cards need their own validated build.
+- The build helper deliberately does not install drivers or native packages. It requires a reviewed source revision and prints the wheel hash; actual kernels and training remain separate tests.
+- The preview uses local, synthetic data and loopback-only UI by default. Trained weights, private datasets and compiled dependencies are not distributed.
+
+## Context for an AI assistant
+
+Use the [llms.txt index](llms.txt) to find versioned documentation and entry points without loading every file. It follows the [llms.txt proposal](https://llmstxt.org/), not a guarantee of search indexing. For a larger one-time snapshot, use [Repomix](https://repomix.com/guide/) on a clean public checkout after reviewing included files and inspecting its output. Keep generated packs outside the checkout; never include private data, weights, credentials, caches or uncommitted changes. A pack is a snapshot, not a guarantee that a model can process every token.
+
+
 ## FAQ: fine-tuning a local LLM on your own Windows PC
+
+### Is the tool only for 1C (BSL)?
+No. The workflow is reusable for different supervised chat datasets. Provide an explicit system message in each conversation and replace the domain probes; the fallback prompt and chat CLI remain 1C-specific. Start with the [dataset format](docs/DATASET.md). Other model families require verified model-specific adaptations.
 
 ### Can I fine-tune an LLM on my own NVIDIA GPU?
 Yes, QLoRA is the reference method here. The historical 27B run used a single RTX 3090 with 24 GiB VRAM. It does not establish that all NVIDIA GPUs or model sizes are supported. Review memory, driver, native dependencies, model license and storage before training.
