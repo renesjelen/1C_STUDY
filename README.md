@@ -1,5 +1,8 @@
 # 1C_STUDY — Local LLM Fine-Tuning on Windows: QLoRA on your own PC
 
+> [!NOTE]
+> **Practical case study (Russian):** [Local LLM fine-tuning on Windows: 27B on RTX 3090](https://patola.ru/journal/local-llm-finetuning-windows-rtx3090). The actual CUDA setup, 200 QLoRA steps, local UIs, GGUF export and the limits of the results.
+
 **Version 0.2.0 — Research Preview.** Configurable system prompts are shared across training, probes, chat and Studio. See [release history](CHANGELOG.md). The historic v0.1.0 tag remains unchanged; GPU qualification was not repeated for this version.
 
 [Русский README](README.ru.md) · [Windows setup](docs/WINDOWS.md) · [Native GPU build](docs/WINDOWS-NATIVE-GPU.md) · [Dataset format](docs/DATASET.md) · [Architecture](docs/PROJECT-MAP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Validation](docs/VALIDATION.md) · [AI documentation index](llms.txt)

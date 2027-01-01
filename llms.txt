@@ -19,6 +19,8 @@ Version 0.2.0, source-only Research Preview. CPU demo, local UI and tests are ve
 - [Torch constraints](constraints-torch.txt): CUDA torch and compatible Triton versions.
 - [Troubleshooting](docs/TROUBLESHOOTING.md): Historical failed attempts and diagnosis.
 
+- [Case study (Russian): 27B QLoRA on RTX 3090 under Windows](https://patola.ru/journal/local-llm-finetuning-windows-rtx3090): Historical setup, training and export evidence, failure chronology and evaluation limits.
+
 ## Architecture, model and data
 
 - [Project map](docs/PROJECT-MAP.md): Curated source and workflow map.
